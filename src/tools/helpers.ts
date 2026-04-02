@@ -6,7 +6,7 @@
 
 import type { OpenClawPluginApi } from 'openclaw/plugin-sdk';
 import type { TSchema } from '@sinclair/typebox';
-import type { ToolResult, ToolLogger } from '../core/types';
+import type { ToolLogger, ToolResult } from '../core/types';
 import { callDingtalkMcpTool } from '../core/mcp-client';
 
 // ---------------------------------------------------------------------------

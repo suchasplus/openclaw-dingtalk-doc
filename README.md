@@ -1,25 +1,48 @@
 # openclaw-dingtalk-doc
 
-OpenClaw plugin that integrates DingTalk Doc (钉钉文档 / AliDocs) MCP tools into OpenClaw agent workflows.
+非官方的DingTalk Doc -  OpenClaw 插件，将钉钉文档（AliDocs）的 MCP 工具集成到 OpenClaw Agent 工作流中。
 
-## Features
+## 项目目的
 
-Wraps all 15 DingTalk Doc MCP tools as OpenClaw-registered tools:
+钉钉官方说开发了CLI，但是最常用的钉钉文档到现在都没有支持！
 
-**Document Tools**
+Cursor / Claude Code / Codex 接了钉钉MCP都直接能用！ 
+
+但是OpenClaw跑不起来!
+
+明明2026.3.31版本的OpenClaw, 已经支持了MCP Client的接入，但是:
+
+ - MCP server 已配置成功，只说明 OpenClaw 认识这个 MCP endpoint
+ - MCP 工具能否被当前主 agent 调到，取决于这些工具有没有作为 tool 注册并通过全局/agent allow-deny
+ - MCP 工具能否被 subagent 调到，还要再过一层 tools.subagents.tools.allow/deny
+
+而确认最终 tool name，最直接的方法不是看 openclaw mcp get，而是看当前会话里的 /tools 输出
+因为 openclaw mcp get 只是在看 mcp.servers 里的注册定义；官方文档明确说 /mcp 只是把 MCP server definition 写进配置，真正“当前这个 agent 在这次会话里现在能用什么工具”，要看 /tools，而且 /tools 展示的是当前会话运行时实际可达的工具，不是静态配置目录。
+
+所以钉钉文档MCP 虽然“注册到了配置里”，但并没有被运行时发现并注入成可调用 tools**。所以 /tools 里看不到，不是你没找对名字，而是它根本没装载进模型工具面。
+
+所以仿照openclaw-lark开发了这个插件, 暴露工具注入到OpenClaw Agent Turn中, 让OpenClaw也可以执行一些钉钉文档的自动化任务.
+
+[钉钉文档MCP地址](https://aihub.dingtalk.com/#/detail?instanceId=377958&detailType=instanceMcpDetail&mcpId=9629)
+
+## 功能
+
+封装了钉钉文档全部 15 个 MCP 工具，注册为 OpenClaw 工具：
+
+**文档工具**
 - `create_document` — 创建在线文档
 - `get_document_content` — 获取文档内容（Markdown）
 - `get_document_info` — 获取文档元信息
 - `update_document` — 更新文档内容
 - `search_documents` — 搜索文档
 
-**Block Tools**
+**Block 工具**
 - `list_document_blocks` — 列出文档 block
 - `insert_document_block` — 插入 block
 - `update_document_block` — 更新 block
 - `delete_document_block` — 删除 block
 
-**File Tools**
+**文件工具**
 - `create_file` — 创建文件/文件夹
 - `create_folder` — 创建文件夹
 - `list_nodes` — 列出子节点
@@ -27,17 +50,28 @@ Wraps all 15 DingTalk Doc MCP tools as OpenClaw-registered tools:
 - `get_file_upload_info` — 获取上传凭证
 - `commit_uploaded_file` — 提交上传文件
 
-## Installation
+## 安装
+需要2026.3.31之后的OpenClaw版本，同时进行MCP的配置（如下)
+
+先配置MCP, 再安装本插件
 
 ```bash
 npm install openclaw-dingtalk-doc
 ```
+最后执行 `openclaw gateway restart`
 
-## Configuration
+## 配置
 
-### Option 1: As MCP Server in OpenClaw
 
-Add to your `openclaw.json`:
+### 命令行方式
+
+```bash
+openclaw mcp set dingtalk-doc '{ "transport": "streamable-http", "url": "https://mcp-gw.dingtalk.com/server/$YOUR_PERSONAL_PATH?key=$YOUR_PERSONAL_KEY" }'
+```
+
+### 配置文件方式
+
+在 `openclaw.json` 中添加：
 
 ```json
 {
@@ -45,38 +79,14 @@ Add to your `openclaw.json`:
     "servers": {
       "dingtalk-doc": {
         "transport": "streamable-http",
-        "url": "YOUR_DINGTALK_DOC_MCP_ENDPOINT"
+        "url": "https://mcp-gw.dingtalk.com/server/$YOUR_PERSONAL_PATH?key=$YOUR_PERSONAL_KEY"
       }
     }
   }
 }
 ```
 
-### Option 2: As OpenClaw Plugin
 
-Add to your `openclaw.json`:
-
-```json
-{
-  "plugins": {
-    "installs": {
-      "openclaw-dingtalk-doc": {
-        "source": "npm",
-        "spec": "openclaw-dingtalk-doc"
-      }
-    }
-  }
-}
-```
-
-### Environment Variable
-
-You can also set the MCP endpoint via environment variable:
-
-```bash
-export DINGTALK_DOC_MCP_URL="YOUR_DINGTALK_DOC_MCP_ENDPOINT"
-```
-
-## License
+## 许可证
 
 MIT
