@@ -2,23 +2,21 @@
 
 Unofficial DingTalk Doc - OpenClaw plugin that integrates DingTalk Doc (AliDocs) MCP tools into OpenClaw Agent workflows.
 
-## Why This Project
+## Motivation
 
-DingTalk claims to have developed a CLI, but the most commonly used DingTalk Doc still has no support!
+DingTalk's official CLI does not yet support DingTalk Doc operations.
 
-Cursor / Claude Code / Codex can all use DingTalk MCP directly out of the box!
+Cursor / Claude Code / Codex can use DingTalk MCP directly, but OpenClaw cannot.
 
-But OpenClaw can't make it work!
+OpenClaw since version 2026.3.31 supports MCP Client integration, however:
 
-OpenClaw since version 2026.3.31 already supports MCP Client integration, however:
-
-- MCP server configured successfully only means OpenClaw recognizes the MCP endpoint
+- A successfully configured MCP server only means OpenClaw recognizes the MCP endpoint
 - Whether MCP tools can be called by the main agent depends on whether they are registered as tools and pass the global/agent allow-deny rules
 - Whether MCP tools can be called by subagents requires passing an additional layer of `tools.subagents.tools.allow/deny`
 
-The most direct way to confirm the final tool name is not `openclaw mcp get`, but the `/tools` output in the current session. Because `openclaw mcp get` only shows the registration definitions in `mcp.servers`; the official docs clearly state that `/mcp` just writes the MCP server definition into config. What tools the current agent can actually use in this session is shown by `/tools`, which displays the runtime-reachable tools, not the static config.
+The most direct way to confirm the final tool name is not `openclaw mcp get`, but the `/tools` output in the current session. Because `openclaw mcp get` only shows the registration definitions in `mcp.servers`; the official docs clearly state that `/mcp` just writes the MCP server definition into config. To see what tools the current agent can actually use in this session, check `/tools`, which displays the runtime-reachable tools, not the static config.
 
-So although DingTalk Doc MCP was "registered in the config", it was not discovered and injected as callable tools at runtime. That's why `/tools` doesn't show them — it's not that you didn't find the right name, they were simply never loaded into the model's tool surface.
+So although DingTalk Doc MCP was "registered in the config", it was not discovered and injected as callable tools at runtime. `/tools` doesn't show them because they were never loaded into the model's tool surface.
 
 Therefore, following the openclaw-lark pattern, this plugin was developed to expose and inject tools into the OpenClaw Agent Turn, enabling OpenClaw to perform DingTalk Doc automation tasks.
 

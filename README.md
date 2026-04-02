@@ -4,13 +4,11 @@
 
 ## 项目目的
 
-钉钉官方说开发了CLI，但是最常用的钉钉文档到现在都没有支持！
+钉钉官方的CLI目前还不支持钉钉文档的操作.
 
-Cursor / Claude Code / Codex 接了钉钉MCP都直接能用！ 
+Cursor / Claude Code / Codex 接了钉钉MCP可以直接使用, 但是OpenClaw不可以.
 
-但是OpenClaw跑不起来!
-
-明明2026.3.31版本的OpenClaw, 已经支持了MCP Client的接入，但是:
+2026.3.31版本的OpenClaw, 已经支持了MCP Client的接入，但是:
 
  - MCP server 已配置成功，只说明 OpenClaw 认识这个 MCP endpoint
  - MCP 工具能否被当前主 agent 调到，取决于这些工具有没有作为 tool 注册并通过全局/agent allow-deny
@@ -19,9 +17,9 @@ Cursor / Claude Code / Codex 接了钉钉MCP都直接能用！
 而确认最终 tool name，最直接的方法不是看 openclaw mcp get，而是看当前会话里的 /tools 输出
 因为 openclaw mcp get 只是在看 mcp.servers 里的注册定义；官方文档明确说 /mcp 只是把 MCP server definition 写进配置，真正“当前这个 agent 在这次会话里现在能用什么工具”，要看 /tools，而且 /tools 展示的是当前会话运行时实际可达的工具，不是静态配置目录。
 
-所以钉钉文档MCP 虽然“注册到了配置里”，但并没有被运行时发现并注入成可调用 tools**。所以 /tools 里看不到，不是你没找对名字，而是它根本没装载进模型工具面。
+所以钉钉文档MCP 虽然“注册到了配置里”，但并没有被运行时发现并注入成可调用 tools。所以 /tools 里看不到，是它没装载进模型工具面。
 
-所以仿照openclaw-lark开发了这个插件, 暴露工具注入到OpenClaw Agent Turn中, 让OpenClaw也可以执行一些钉钉文档的自动化任务.
+所以仿照openclaw-lark开发了这个插件, 暴露工具注入到OpenClaw Agent Turn中, 让OpenClaw也可以执行钉钉文档的自动化任务.
 
 [钉钉文档MCP地址](https://aihub.dingtalk.com/#/detail?instanceId=377958&detailType=instanceMcpDetail&mcpId=9629)
 
