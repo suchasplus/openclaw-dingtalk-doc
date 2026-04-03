@@ -1,6 +1,6 @@
 {
   "name": "openclaw-dingtalk-doc",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "OpenClaw DingTalk document MCP tools plugin",
   "author": "suchasplus <suchasplus@gmail.com>",
   "license": "MIT",
