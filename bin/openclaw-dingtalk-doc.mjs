@@ -121,12 +121,13 @@ function install() {
   console.log('');
   try {
     const openclawCmd = getOpenclawCommand();
+    const safeOpts = { stdio: 'inherit', cwd: homedir() };
     try {
-      execFileSync(openclawCmd, ['gateway', 'install'], { stdio: 'inherit' });
+      execFileSync(openclawCmd, ['gateway', 'install'], safeOpts);
     } catch {
       // Older versions may not support 'gateway install'
     }
-    execFileSync(openclawCmd, ['gateway', 'restart'], { stdio: 'inherit' });
+    execFileSync(openclawCmd, ['gateway', 'restart'], safeOpts);
     console.log('Done! Plugin installed and OpenClaw restarted.');
   } catch {
     console.log('Done! Restart OpenClaw to load the plugin:');
@@ -169,7 +170,7 @@ function uninstall() {
   console.log('');
   try {
     const openclawCmd = getOpenclawCommand();
-    execFileSync(openclawCmd, ['gateway', 'restart'], { stdio: 'inherit' });
+    execFileSync(openclawCmd, ['gateway', 'restart'], { stdio: 'inherit', cwd: homedir() });
     console.log('Done! Plugin uninstalled and OpenClaw restarted.');
   } catch {
     console.log('Done! Restart OpenClaw to apply:');
