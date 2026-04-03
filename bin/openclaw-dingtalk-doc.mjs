@@ -114,6 +114,32 @@ function install() {
     config.plugins.entries[PLUGIN_ID].enabled = true;
   }
 
+  // tools.alsoAllow — ensure all dingtalk tools are allowed
+  const DINGTALK_TOOLS = [
+    'dingtalk_create_document',
+    'dingtalk_get_document_content',
+    'dingtalk_get_document_info',
+    'dingtalk_update_document',
+    'dingtalk_search_documents',
+    'dingtalk_list_document_blocks',
+    'dingtalk_insert_document_block',
+    'dingtalk_update_document_block',
+    'dingtalk_delete_document_block',
+    'dingtalk_create_file',
+    'dingtalk_create_folder',
+    'dingtalk_list_nodes',
+    'dingtalk_download_file',
+    'dingtalk_get_file_upload_info',
+    'dingtalk_commit_uploaded_file',
+  ];
+  if (!config.tools) config.tools = {};
+  if (!config.tools.alsoAllow) config.tools.alsoAllow = [];
+  for (const tool of DINGTALK_TOOLS) {
+    if (!config.tools.alsoAllow.includes(tool)) {
+      config.tools.alsoAllow.push(tool);
+    }
+  }
+
   writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2) + '\n');
   console.log(`  Updated ${CONFIG_PATH}`);
 
@@ -157,6 +183,11 @@ function uninstall() {
       }
       if (config.plugins?.entries?.[PLUGIN_ID]) {
         delete config.plugins.entries[PLUGIN_ID];
+      }
+
+      // Remove dingtalk tools from tools.alsoAllow
+      if (config.tools?.alsoAllow) {
+        config.tools.alsoAllow = config.tools.alsoAllow.filter(t => !t.startsWith('dingtalk_'));
       }
 
       writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2) + '\n');
