@@ -1,5 +1,9 @@
 # openclaw-dingtalk-doc
 
+[![Coverage](https://img.shields.io/badge/coverage-94%25-brightgreen)](https://github.com/suchasplus/openclaw-dingtalk-doc)
+
+[中文版](README.md)
+
 Unofficial DingTalk Doc - OpenClaw plugin that integrates DingTalk Doc (AliDocs) MCP tools into OpenClaw Agent workflows.
 
 ## Motivation

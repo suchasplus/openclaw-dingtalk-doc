@@ -1,5 +1,9 @@
 # openclaw-dingtalk-doc
 
+[![Coverage](https://img.shields.io/badge/coverage-94%25-brightgreen)](https://github.com/suchasplus/openclaw-dingtalk-doc)
+
+[English Version](README.en.md)
+
 非官方的DingTalk Doc -  OpenClaw 插件，将钉钉文档（AliDocs）的 MCP 工具集成到 OpenClaw Agent 工作流中。
 
 ## 项目目的
