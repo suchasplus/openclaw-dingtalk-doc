@@ -1,6 +1,6 @@
 {
   "name": "openclaw-dingtalk-doc",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "OpenClaw DingTalk document MCP tools plugin",
   "author": "suchasplus <suchasplus@gmail.com>",
   "license": "MIT",
@@ -29,12 +29,17 @@
       }
     }
   },
+  "bin": {
+    "openclaw-dingtalk-doc": "bin/openclaw-dingtalk-doc.mjs"
+  },
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "files": [
+    "bin/",
     "dist/",
     "openclaw.plugin.json",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "packageManager": "pnpm@10.32.1",
@@ -80,6 +85,11 @@
     ],
     "plugin": {
       "id": "openclaw-dingtalk-doc"
+    },
+    "install": {
+      "npmSpec": "openclaw-dingtalk-doc",
+      "localPath": "extensions/openclaw-dingtalk-doc",
+      "defaultChoice": "npm"
     }
   }
 }

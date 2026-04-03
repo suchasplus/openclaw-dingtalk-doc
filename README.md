@@ -49,14 +49,21 @@ Cursor / Claude Code / Codex 接了钉钉MCP可以直接使用, 但是OpenClaw�
 - `commit_uploaded_file` — 提交上传文件
 
 ## 安装
-需要2026.3.31之后的OpenClaw版本，同时进行MCP的配置（如下)
+需要 2026.3.31 之后的 OpenClaw 版本，同时进行 MCP 的配置（如下）。
 
-先配置MCP, 再安装本插件
+先配置 MCP，再安装本插件：
 
 ```bash
-npm install openclaw-dingtalk-doc
+npx -y openclaw-dingtalk-doc install
 ```
-最后执行 `openclaw gateway restart`
+
+卸载：
+
+```bash
+npx -y openclaw-dingtalk-doc uninstall
+```
+
+安装/卸载后执行 `openclaw gateway restart` 使配置生效。
 
 ## 配置
 

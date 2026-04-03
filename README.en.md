@@ -54,10 +54,16 @@ Requires OpenClaw version 2026.3.31 or later, along with MCP configuration (see 
 Configure MCP first, then install this plugin:
 
 ```bash
-npm install openclaw-dingtalk-doc
+npx -y openclaw-dingtalk-doc install
 ```
 
-Finally run `openclaw gateway restart`.
+Uninstall:
+
+```bash
+npx -y openclaw-dingtalk-doc uninstall
+```
+
+Run `openclaw gateway restart` after install/uninstall to apply changes.
 
 ## Configuration
 
