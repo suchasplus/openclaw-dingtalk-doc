@@ -59,10 +59,23 @@ function install() {
     cpSync(distSrc, join(INSTALL_PATH, 'dist'), { recursive: true });
   }
 
-  // Copy node_modules/ (runtime dependencies like @sinclair/typebox)
-  const nmSrc = join(pkgRoot, 'node_modules');
-  if (existsSync(nmSrc)) {
-    cpSync(nmSrc, join(INSTALL_PATH, 'node_modules'), { recursive: true });
+  // Install production dependencies in the target directory
+  try {
+    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+    execFileSync(npmCmd, ['install', '--omit=dev', '--no-package-lock'], {
+      cwd: INSTALL_PATH,
+      stdio: 'pipe',
+    });
+    console.log(`  Installed dependencies`);
+  } catch (err) {
+    // Fallback: copy node_modules from source if npm install fails
+    const nmSrc = join(pkgRoot, 'node_modules');
+    if (existsSync(nmSrc)) {
+      cpSync(nmSrc, join(INSTALL_PATH, 'node_modules'), { recursive: true });
+      console.log(`  Copied node_modules from source`);
+    } else {
+      console.error(`  Warning: Failed to install dependencies. Plugin may not work.`);
+    }
   }
 
   console.log(`  Copied to ${INSTALL_PATH}`);
