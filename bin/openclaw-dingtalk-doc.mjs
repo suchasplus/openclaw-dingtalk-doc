@@ -16,6 +16,7 @@ const OPENCLAW_DIR = join(process.env.HOME || homedir(), '.openclaw');
 const EXTENSIONS_DIR = join(OPENCLAW_DIR, 'extensions');
 const INSTALL_PATH = join(EXTENSIONS_DIR, PLUGIN_ID);
 const CONFIG_PATH = join(OPENCLAW_DIR, 'openclaw.json');
+const LOCAL_PACK_MIN_VERSION = '2026.3.7';
 
 const command = process.argv[2];
 
@@ -65,9 +66,6 @@ function compareVersions(a, b) {
   }
   return 0;
 }
-
-// OpenClaw >= 2026.3.7 supports local tarball install via `openclaw plugins install <tarball>`
-const LOCAL_PACK_MIN_VERSION = '2026.3.7';
 
 function install() {
   const openclawCmd = getOpenclawCommand();
